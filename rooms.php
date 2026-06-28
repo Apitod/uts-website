@@ -1,30 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kamar & Suite | Hotel Claro Makassar</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Main Style -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <header style="position: relative; background: var(--text-color);">
-        <div class="container">
-            <nav>
-                 <a href="index.html" class="logo"><img src="claro.png" alt="claro"></a>
-                <ul class="nav-links">
-                    <li><a href="index.html" style="color: white;">Beranda</a></li>
-                    <li><a href="rooms.html" style="color: white;">Kamar</a></li>
-                    <li><a href="booking.html" style="color: white;">Reservasi</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<?php
+$page_title = 'Kamar & Suite | Hotel Claro Makassar';
+$hero_mode = false;
+require_once 'inc/header.php';
+?>
 
     <main>
         <section class="rooms-hero" style="background: #1a1a1a; color: white; padding: 120px 0 60px; text-align: center;">
@@ -50,7 +28,7 @@
                         </ul>
                         <div style="display: flex; gap: 1rem; align-items: center;">
                             <span style="font-size: 1.5rem; font-family: var(--header-font);">IDR 1.200.000 <small style="font-size: 0.8rem; font-family: var(--body-font);">/ malam</small></span>
-                            <a href="booking.html" class="btn btn-primary">Pesan Sekarang</a>
+                            <a href="booking.php" class="btn btn-primary">Pesan Sekarang</a>
                         </div>
                     </div>
                 </div>
@@ -71,7 +49,7 @@
                         </ul>
                         <div style="display: flex; gap: 1rem; align-items: center;">
                             <span style="font-size: 1.5rem; font-family: var(--header-font);">IDR 2.500.000 <small style="font-size: 0.8rem; font-family: var(--body-font);">/ malam</small></span>
-                            <a href="booking.html" class="btn btn-primary">Pesan Sekarang</a>
+                            <a href="booking.php" class="btn btn-primary">Pesan Sekarang</a>
                         </div>
                     </div>
                 </div>
@@ -81,7 +59,7 @@
                     <img src="Assets/deluxePool.jpg" alt="Deluxe Pool" style="height: 500px; object-fit: cover;">
                     <div>
                         <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Deluxe Pool</h2>
-                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Puncak kemewahan di Claro Makassar. Presidential Suite kami menawarkan fasilitas terbaik, ruang makan pribadi, dan pelayanan butler 24 jam untuk kenyamanan absolut Anda.</p>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Puncak kemewahan di Claro Makassar. Deluxe Pool kami menawarkan fasilitas terbaik, akses langsung ke kolam renang, dan pelayanan premium untuk kenyamanan absolut Anda.</p>
                         <ul style="margin-bottom: 2.5rem; color: var(--text-muted);">
                             <li style="margin-bottom: 0.5rem;">• 120 sqm / 1291 sqf</li>
                             <li style="margin-bottom: 0.5rem;">• Private Dining & Kitchen</li>
@@ -90,7 +68,7 @@
                         </ul>
                         <div style="display: flex; gap: 1rem; align-items: center;">
                             <span style="font-size: 1.5rem; font-family: var(--header-font);">IDR 5.000.000 <small style="font-size: 0.8rem; font-family: var(--body-font);">/ malam</small></span>
-                            <a href="booking.html" class="btn btn-primary">Pesan Sekarang</a>
+                            <a href="booking.php" class="btn btn-primary">Pesan Sekarang</a>
                         </div>
                     </div>
                 </div>
@@ -98,13 +76,4 @@
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-bottom">
-                &copy; 2024 Hotel Claro Makassar. Seluruh Hak Cipta Dilindungi.
-            </div>
-        </div>
-    </footer>
-
-</body>
-</html>
+<?php require_once 'inc/footer.php'; ?>

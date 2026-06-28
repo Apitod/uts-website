@@ -1,3 +1,40 @@
+<?php
+// Login — Autentikasi User
+require_once 'config.php';
+
+// Redirect kalo udah login
+if (isset($_SESSION['user_id'])) {
+    header('Location: booking.php');
+    exit;
+}
+
+$error = '';
+
+// Handle form submit
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if ($username === '' || $password === '') {
+        $error = 'Username dan password harus diisi!';
+    } else {
+        // Cek ke database
+        $query = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
+        $result = mysqli_query($conn, $query);
+        $user = mysqli_fetch_assoc($result);
+
+        if ($user) {
+            // Login berhasil → set session
+            $_SESSION['user_id']   = $user['id'];
+            $_SESSION['username']  = $user['username'];
+            header('Location: booking.php');
+            exit;
+        } else {
+            $error = 'Username atau password salah!';
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,7 +57,6 @@
             background-size: cover;
             background-position: center;
             position: relative;
-    
         }
 
         body::before {
@@ -77,22 +113,31 @@
 </head>
 <body>
 
-    <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    <a href="index.php" class="back-link">← Kembali ke Beranda</a>
 
     <div class="login-card">
         <h1>Welcome Back</h1>
         <p>Silakan masuk ke akun Anda untuk mengelola reservasi.</p>
 
-        <form action="#">
+        <!-- Error Message -->
+        <?php if ($error): ?>
+        <div style="padding: 0.8rem 1rem; margin-bottom: 1.5rem; background: #fdf2f2; color: #c81e1e; border-radius: 4px; font-size: 0.85rem;">
+            <?= htmlspecialchars($error) ?>
+        </div>
+        <?php endif; ?>
+
+        <!-- Login Form -->
+        <form method="POST">
             <div class="form-group" style="text-align: left;">
                 <label for="username">Username atau Email</label>
-                <input type="text" id="username" placeholder="Masukkan username" required>
+                <input type="text" id="username" name="username" placeholder="Masukkan username" required
+                    value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
             </div>
             <div class="form-group" style="text-align: left;">
                 <label for="password">Kata Sandi</label>
-                <input type="password" id="password" placeholder="Masukkan kata sandi" required>
+                <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required>
             </div>
-            
+
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Masuk</button>
         </form>
 
